@@ -36,8 +36,19 @@ const config: StorybookConfig = {
         ]
       },
       {
-        test: /\.ts|tsx$/,
-        use: 'ts-loader'
+        test: /\.(ts|tsx)$/,
+        exclude: /node_modules/,
+        use: {
+          loader: 'swc-loader',
+          options: {
+            jsc: {
+              parser: {
+                syntax: 'typescript',
+                tsx: true,
+              }
+            }
+          }
+        }
       }
     );
     config.cache = { type: 'memory' };
