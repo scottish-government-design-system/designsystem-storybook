@@ -169,7 +169,6 @@ export const WithAfterContent: Story = {
     }
 };
 
-
 export const FixedWidths: Story = {
     render: (args) => {
         return(FixedWidthsTemplate(args))
@@ -186,7 +185,7 @@ export const CurrencyLegacy: LegacyStory = {
     render: (args) => {
         return(ComponentTemplateLegacy(args))
     },
-    name: 'Lecagy currency (deprecated)',
+    name: 'Legacy currency (deprecated)',
     args: {
         currencySymbol: '$',
         id: 'price',

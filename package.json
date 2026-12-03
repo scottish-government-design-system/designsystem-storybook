@@ -15,18 +15,25 @@
   "license": "MIT",
   "devDependencies": {
     "@scottish-government-design-system/page-blocks": "^2.1.0",
-    "@scottish-government/design-system": "^4.3.0",
-    "@storybook/addon-a11y": "^10.5.10",
-    "@storybook/addon-docs": "^10.5.10",
-    "@storybook/addon-vitest": "^10.5.10",
-    "@storybook/builder-webpack5": "^10.5.10",
-    "@storybook/html-vite": "^10.5.10",
+    "@scottish-government/design-system": "^4.4.1",
+    "@storybook/addon-a11y": "^11.0.1",
+    "@storybook/addon-docs": "^11.0.1",
+    "@storybook/addon-vitest": "^11.0.1",
+    "@storybook/builder-webpack5": "^11.0.1",
+    "@storybook/html-vite": "^11.0.1",
     "@vitest/browser-playwright": "^4.1.11",
     "@vitest/coverage-v8": "^4.1.11",
-    "playwright": "^1.57.0",
+    "playwright": "^1.65.2",
     "simple-nunjucks-loader": "^3.2.0",
-    "storybook": "^10.5.10",
-    "ts-loader": "^9.5.4",
+    "storybook": "^11.0.1",
+    "ts-loader": "^9.6.2",
     "vitest": "^4.1.11"
+  },
+  "allowScripts": {
+    "core-js@3.51.0": true,
+    "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "minimatch": "^11.0.10"
   }
 }
