@@ -4,6 +4,8 @@ import SGDSArgTypes from '../../../.storybook/sgdsArgTypes';
 
 // @ts-expect-error no type defs
 import ComponentTemplate from './step-navigation.njk';
+// @ts-expect-error no type defs
+import ComponentTemplateLegacy from './step-navigation-legacy.njk';
 
 export type StepNavigationArgs = {
     isSmall?: boolean
@@ -30,8 +32,10 @@ const meta: Meta<StepNavigationArgs> = {
                         </li>
                     </ol>`,
                 heading: 'Apples',
-                type: 'number',
-                value: '1'
+                index: 1, // for legacy version
+                labelStart: 'Step 1 part 1 of 2',
+                step: 1,
+                type: 'number'
             },
             {
                 content: `<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -44,8 +48,10 @@ const meta: Meta<StepNavigationArgs> = {
                         </li>
                     </ul>`,
                 heading: 'Bananas',
-                type: 'and',
-                value: '1'
+                index: 2, // for legacy version
+                labelStart: 'Step 1 part 2 of 2',
+                step: 1,
+                type: 'and'
             },
             {
                 content: `<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -60,8 +66,10 @@ const meta: Meta<StepNavigationArgs> = {
                 isCurrent: true,
                 isOpen: true,
                 heading: 'Cherries',
-                type: 'number',
-                value: '2'
+                index: 3, // for legacy version
+                labelStart: 'Step 2 option 1 of 2',
+                step: 2,
+                type: 'number'
             },
             {
                 content: `<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -74,8 +82,10 @@ const meta: Meta<StepNavigationArgs> = {
                         </li>
                     </ul>`,
                 heading: 'Dates',
-                type: 'or',
-                value: '2'
+                index: 4, // for legacy version
+                labelStart: 'Step 2 option 2 of 2',
+                step: 2,
+                type: 'or'
             },
             {
                 content: `<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -88,8 +98,10 @@ const meta: Meta<StepNavigationArgs> = {
                         </li>
                     </ul>`,
                 heading: 'Elderberry',
-                type: 'number',
-                value: '3'
+                index: 5, // for legacy version
+                labelStart: 'Step 3',
+                step: 3,
+                type: 'number'
             }
         ],
         title: 'Fruit steps'
@@ -120,3 +132,10 @@ export const Small: Story = {
         isSmall: true
     }
 }
+
+export const LegacyMarkup: Story = {
+    name: 'Legacy markup (deprecated)',
+    render: (args) => {
+        return(ComponentTemplateLegacy(args))
+    }
+};

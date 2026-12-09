@@ -7,12 +7,13 @@ import SGDSArgTypes from '../../../.storybook/sgdsArgTypes';
 export type StepArgs = {
     content: string
     heading: string
+    index?: number
     isCurrent?: boolean
     isOpen?: boolean
+    labelStart: string
+    parentIsSmall?: boolean
     type: 'number' | 'and' | 'or'
-    value: string | number,
-    parentIsSmall?: boolean,
-    index?: number
+    step: number
 };
 
 const meta: Meta<StepArgs> = {
@@ -32,9 +33,10 @@ const meta: Meta<StepArgs> = {
                 </li>
             </ol>`,
         heading: 'Apples',
-        type: 'number',
-        value: '1',
-        index: 0
+        index: 0,
+        labelStart: 'Step 1',
+        step: 1,
+        type: 'number'
     },
     argTypes: {
         isCurrent: SGDSArgTypes.boolean(),
