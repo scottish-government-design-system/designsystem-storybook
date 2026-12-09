@@ -6,17 +6,17 @@
     value="{{params.value}}"
     {% if params.isCurrent %}aria-current="step"{% endif %}
 >
-    <span class="ds_step-navigation__count">
+    <span class="ds_step-navigation__count" aria-hidden="true">
         {%- if params.type == 'and' %}
-            and <span class="visually-hidden">this step</span>
+            and
         {%- elif params.type == 'or' %}
-            or <span class="visually-hidden">this step</span>
+            or
         {%- else %}
-            <span class="visually-hidden">Step </span>{{ params.value }}
+            {{ params.step }}
         {%- endif %}
     </span>
     <details {% if params.isOpen %}open{% endif %} class="ds_accordion-item {%- if params.parentIsSmall %}  ds_accordion-item--small{%- endif %}  {% if params.isOpen %}ds_accordion-item--open{% endif %}">
-        <summary class="ds_accordion-item__header">
+        <summary class="ds_accordion-item__header" aria-label="{{params.labelStart}}, {{params.heading}}">
             {{params.heading}}
             <span aria-hidden="true" class="ds_accordion-item__indicator"></span>
         </summary>
@@ -33,8 +33,8 @@
     heading: heading,
     isCurrent: isCurrent,
     isOpen: isOpen,
+    labelStart: labelStart,
     type: type,
-    value: value,
     parentIsSmall: parentIsSmall,
     index: index
 })}}
