@@ -11,7 +11,7 @@ const config: StorybookConfig = {
       name: '@storybook/builder-webpack5',
       options: {
         fsCache: true,
-        lazyCompilation: true,
+        lazyCompilation: false,
       },
     },
   },
