@@ -5,6 +5,21 @@ import '@scottish-government/design-system/dist/scripts/design-system.js';
 
 import '@scottish-government-design-system/page-blocks/dist/css/page-blocks.css';
 
+import { withThemeByDataAttribute } from '@storybook/addon-themes';
+
+export const decorators = [
+  withThemeByDataAttribute({
+    themes: {
+      light: 'sg-light',
+      dark: 'sg-dark',
+    },
+    defaultTheme: 'light',
+    attributeName: 'data-theme', // Optional: defaults to 'data-theme'
+    parentSelector: 'html',      // Optional: defaults to 'html'
+  }),
+];
+
+
 const viewportSizes = {
   smalldown: {
     name: 'Small mobile',

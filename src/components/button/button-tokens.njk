@@ -1,0 +1,277 @@
+<style>
+:root {
+  color-scheme: light dark;
+
+  /* 1. Primitive Palette Tokens */
+  --sgds-colour-white: hsl(0 0% 100%);
+  --sgds-colour-black: hsl(0 0% 13%);
+  --sgds-colour-yellow-400: hsl(48 100% 50%);
+
+  /* Blue Scale */
+  --sgds-colour-blue-100: hsl(208 70% 96%);
+  --sgds-colour-blue-200: hsl(208 85% 92%);
+  --sgds-colour-blue-400: hsl(208 83% 73%);
+  --sgds-colour-blue-500: hsl(208 77% 61%);
+  --sgds-colour-blue-700: hsl(208 100% 37%);
+  --sgds-colour-blue-800: hsl(208 100% 31%);
+  --sgds-colour-blue-900: hsl(208 100% 25%);
+  --sgds-colour-blue-1000: hsl(208 98% 18%);
+
+  /* Green Scale */
+  --sgds-colour-green-100: hsl(152 55% 95%);
+  --sgds-colour-green-200: hsl(152 60% 88%);
+  --sgds-colour-green-400: hsl(152 62% 65%);
+  --sgds-colour-green-500: hsl(152 65% 52%);
+  --sgds-colour-green-700: hsl(152 100% 28%);
+  --sgds-colour-green-800: hsl(152 100% 23%);
+  --sgds-colour-green-900: hsl(152 100% 18%);
+  --sgds-colour-green-1000: hsl(152 95% 13%);
+
+  /* 2. Theme Scale Tokens (Default: Blue) */
+  --sgds-colour-theme-100: var(--sgds-colour-blue-100);
+  --sgds-colour-theme-200: var(--sgds-colour-blue-200);
+  --sgds-colour-theme-400: var(--sgds-colour-blue-400);
+  --sgds-colour-theme-500: var(--sgds-colour-blue-500);
+  --sgds-colour-theme-700: var(--sgds-colour-blue-700);
+  --sgds-colour-theme-800: var(--sgds-colour-blue-800);
+  --sgds-colour-theme-900: var(--sgds-colour-blue-900);
+  --sgds-colour-theme-1000: var(--sgds-colour-blue-1000);
+
+  /* Master Theme Token */
+  --sgds-colour-theme: light-dark(var(--sgds-colour-theme-700), var(--sgds-colour-theme-500));
+  --sgds-colour-background-theme: var(--sgds-colour-theme);
+
+  /* 3. Semantic Action Tokens (Defined ONCE) */
+  --sgds-colour-background-action: var(--sgds-colour-theme);
+  --sgds-colour-background-action-hover: light-dark(var(--sgds-colour-theme-800), var(--sgds-colour-theme-400));
+  --sgds-colour-background-action-active: light-dark(var(--sgds-colour-theme-900), var(--sgds-colour-theme-200));
+  --sgds-colour-text-action: light-dark(var(--sgds-colour-white), var(--sgds-colour-theme-1000));
+
+  /* Focus Tokens */
+  --sgds-colour-focus-background: var(--sgds-colour-yellow-400);
+  --sgds-colour-focus-text: var(--sgds-colour-black);
+  --sgds-colour-focus-outline: var(--sgds-colour-black);
+}
+
+/* Manual Light / Dark Mode Toggles */
+[data-theme="sg-light"] { color-scheme: light; }
+[data-theme="sg-dark"]  { color-scheme: dark; }
+
+/* 4. Swap Theme Scale (Only maps primitive tokens to theme scale) */
+[data-brand="green"] {
+  --sgds-colour-theme-100: var(--sgds-colour-green-100);
+  --sgds-colour-theme-200: var(--sgds-colour-green-200);
+  --sgds-colour-theme-400: var(--sgds-colour-green-400);
+  --sgds-colour-theme-500: var(--sgds-colour-green-500);
+  --sgds-colour-theme-700: var(--sgds-colour-green-700);
+  --sgds-colour-theme-800: var(--sgds-colour-green-800);
+  --sgds-colour-theme-900: var(--sgds-colour-green-900);
+  --sgds-colour-theme-1000: var(--sgds-colour-green-1000);
+}
+
+/* 5. Contextual Surface Override (Uses theme scale tokens) */
+[data-surface="on-theme"] {
+  background-color: var(--sgds-colour-background-theme);
+  color: light-dark(var(--sgds-colour-white), var(--sgds-colour-theme-1000));
+
+  --sgds-colour-background-action: light-dark(var(--sgds-colour-white), var(--sgds-colour-theme-1000));
+  --sgds-colour-background-action-hover: light-dark(var(--sgds-colour-theme-100), var(--sgds-colour-theme-900));
+  --sgds-colour-background-action-active: light-dark(var(--sgds-colour-theme-200), var(--sgds-colour-theme-800));
+  --sgds-colour-text-action: light-dark(var(--sgds-colour-theme-700), var(--sgds-colour-theme-100));
+}
+
+/* 6. Component Styles */
+.ds_button {
+  background-color: var(--sgds-colour-background-action);
+  color: var(--sgds-colour-text-action);
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.ds_button:hover {
+  background-color: var(--sgds-colour-background-action-hover);
+}
+
+.ds_button:active {
+  background-color: var(--sgds-colour-background-action-active);
+}
+
+.ds_button:focus-visible {
+  background-color: var(--sgds-colour-focus-background);
+  color: var(--sgds-colour-focus-text);
+  outline: 3px solid transparent;
+  box-shadow: 0 3px 0 0 var(--sgds-colour-focus-outline);
+}
+
+.button-test {
+    padding: 1rem;
+}
+
+</style>
+
+<div class="button-test">
+{%- macro button(params) -%}
+{%- if params.href %}
+    {%- set elementName = 'a' %}
+{%- else %}
+    {%- set elementName = 'button' %}
+{%- endif %}
+{%- if params.isSecondary %}
+    {%- set styleModifier = 'ds_button--secondary' %}
+{%- endif %}
+{%- if params.width %}
+    {%- set widthModifier = 'ds_button--' + width %}
+{%- endif %}
+{%- if params.isSmall %}
+    {%- set sizeModifier = 'ds_button--small' %}
+{%- endif %}
+{%- if params.icon and not params.isIconOnly %}
+    {%- set iconModifier = 'ds_button--has-icon' %}
+    {% if params.isIconLeft %}
+        {% set iconModifier = 'ds_button--has-icon  ds_button--has-icon--left' %}
+    {% endif %}
+{%- endif %}
+{%- if hasLinkStyle %}
+    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_link">{{params.content}}</{{elementName}}>
+{%- else %}
+    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_button {{styleModifier}} {{widthModifier}} {{sizeModifier}} {{iconModifier}}" {%- if params.href %}href="{{params.href}}"{%- endif %}>
+        {%- if isIconOnly %}
+        <span class="visually-hidden">{{params.content}}</span>
+        {%- else %}
+        {{params.content}}
+        {%- endif %}
+        {%- if params.icon %}
+        <svg class="ds_icon" aria-hidden="true" role="img"><use href="images/icons.stack.svg#{{params.icon}}"></use></svg>
+        {%- endif %}
+    </{{elementName}}>
+{%- endif %}
+</div>
+
+<div class="button-test" data-theme="sg-dark">
+{%- if params.href %}
+    {%- set elementName = 'a' %}
+{%- else %}
+    {%- set elementName = 'button' %}
+{%- endif %}
+{%- if params.isSecondary %}
+    {%- set styleModifier = 'ds_button--secondary' %}
+{%- endif %}
+{%- if params.width %}
+    {%- set widthModifier = 'ds_button--' + width %}
+{%- endif %}
+{%- if params.isSmall %}
+    {%- set sizeModifier = 'ds_button--small' %}
+{%- endif %}
+{%- if params.icon and not params.isIconOnly %}
+    {%- set iconModifier = 'ds_button--has-icon' %}
+    {% if params.isIconLeft %}
+        {% set iconModifier = 'ds_button--has-icon  ds_button--has-icon--left' %}
+    {% endif %}
+{%- endif %}
+{%- if hasLinkStyle %}
+    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_link">{{params.content}}</{{elementName}}>
+{%- else %}
+    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_button {{styleModifier}} {{widthModifier}} {{sizeModifier}} {{iconModifier}}" {%- if params.href %}href="{{params.href}}"{%- endif %}>
+        {%- if isIconOnly %}
+        <span class="visually-hidden">{{params.content}}</span>
+        {%- else %}
+        {{params.content}}
+        {%- endif %}
+        {%- if params.icon %}
+        <svg class="ds_icon" aria-hidden="true" role="img"><use href="images/icons.stack.svg#{{params.icon}}"></use></svg>
+        {%- endif %}
+    </{{elementName}}>
+{%- endif %}
+</div>
+
+
+<div class="button-test" data-theme="sg-light" data-surface="on-theme">
+{%- if params.href %}
+    {%- set elementName = 'a' %}
+{%- else %}
+    {%- set elementName = 'button' %}
+{%- endif %}
+{%- if params.isSecondary %}
+    {%- set styleModifier = 'ds_button--secondary' %}
+{%- endif %}
+{%- if params.width %}
+    {%- set widthModifier = 'ds_button--' + width %}
+{%- endif %}
+{%- if params.isSmall %}
+    {%- set sizeModifier = 'ds_button--small' %}
+{%- endif %}
+{%- if params.icon and not params.isIconOnly %}
+    {%- set iconModifier = 'ds_button--has-icon' %}
+    {% if params.isIconLeft %}
+        {% set iconModifier = 'ds_button--has-icon  ds_button--has-icon--left' %}
+    {% endif %}
+{%- endif %}
+{%- if hasLinkStyle %}
+    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_link">{{params.content}}</{{elementName}}>
+{%- else %}
+    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_button {{styleModifier}} {{widthModifier}} {{sizeModifier}} {{iconModifier}}" {%- if params.href %}href="{{params.href}}"{%- endif %}>
+        {%- if isIconOnly %}
+        <span class="visually-hidden">{{params.content}}</span>
+        {%- else %}
+        {{params.content}}
+        {%- endif %}
+        {%- if params.icon %}
+        <svg class="ds_icon" aria-hidden="true" role="img"><use href="images/icons.stack.svg#{{params.icon}}"></use></svg>
+        {%- endif %}
+    </{{elementName}}>
+{%- endif %}
+</div>
+
+
+
+<div class="button-test" data-theme="sg-dark" data-surface="on-theme">
+{%- if params.href %}
+    {%- set elementName = 'a' %}
+{%- else %}
+    {%- set elementName = 'button' %}
+{%- endif %}
+{%- if params.isSecondary %}
+    {%- set styleModifier = 'ds_button--secondary' %}
+{%- endif %}
+{%- if params.width %}
+    {%- set widthModifier = 'ds_button--' + width %}
+{%- endif %}
+{%- if params.isSmall %}
+    {%- set sizeModifier = 'ds_button--small' %}
+{%- endif %}
+{%- if params.icon and not params.isIconOnly %}
+    {%- set iconModifier = 'ds_button--has-icon' %}
+    {% if params.isIconLeft %}
+        {% set iconModifier = 'ds_button--has-icon  ds_button--has-icon--left' %}
+    {% endif %}
+{%- endif %}
+{%- if hasLinkStyle %}
+    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_link">{{params.content}}</{{elementName}}>
+{%- else %}
+    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_button {{styleModifier}} {{widthModifier}} {{sizeModifier}} {{iconModifier}}" {%- if params.href %}href="{{params.href}}"{%- endif %}>
+        {%- if isIconOnly %}
+        <span class="visually-hidden">{{params.content}}</span>
+        {%- else %}
+        {{params.content}}
+        {%- endif %}
+        {%- if params.icon %}
+        <svg class="ds_icon" aria-hidden="true" role="img"><use href="images/icons.stack.svg#{{params.icon}}"></use></svg>
+        {%- endif %}
+    </{{elementName}}>
+{%- endif %}
+</div>
+
+{%- endmacro -%}
+
+{{button({
+    content: content,
+    hasLinkStyle: hasLinkStyle,
+    href: href,
+    icon: icon,
+    isDisabled: isDisabled,
+    isIconLeft: isIconLeft,
+    isIconOnly: isIconOnly,
+    isSecondary: isSecondary,
+    isSmall: isSmall,
+    width: width
+})}}
