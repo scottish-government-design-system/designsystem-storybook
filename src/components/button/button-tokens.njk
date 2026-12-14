@@ -54,8 +54,8 @@
 }
 
 /* Manual Light / Dark Mode Toggles */
-[data-theme="sg-light"] { color-scheme: light; }
-[data-theme="sg-dark"]  { color-scheme: dark; }
+[data-mode="light"] { color-scheme: light; }
+[data-mode="dark"] { color-scheme: dark; }
 
 /* 4. Swap Theme Scale (Only maps primitive tokens to theme scale) */
 [data-brand="green"] {
@@ -104,7 +104,12 @@
 }
 
 .button-test {
+    background-color: var(--sgds-colour-background-surface);
     padding: 1rem;
+}
+
+.ds_theme {
+
 }
 
 </style>
@@ -147,84 +152,7 @@
 {%- endif %}
 </div>
 
-<div class="button-test" data-theme="sg-dark">
-{%- if params.href %}
-    {%- set elementName = 'a' %}
-{%- else %}
-    {%- set elementName = 'button' %}
-{%- endif %}
-{%- if params.isSecondary %}
-    {%- set styleModifier = 'ds_button--secondary' %}
-{%- endif %}
-{%- if params.width %}
-    {%- set widthModifier = 'ds_button--' + width %}
-{%- endif %}
-{%- if params.isSmall %}
-    {%- set sizeModifier = 'ds_button--small' %}
-{%- endif %}
-{%- if params.icon and not params.isIconOnly %}
-    {%- set iconModifier = 'ds_button--has-icon' %}
-    {% if params.isIconLeft %}
-        {% set iconModifier = 'ds_button--has-icon  ds_button--has-icon--left' %}
-    {% endif %}
-{%- endif %}
-{%- if hasLinkStyle %}
-    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_link">{{params.content}}</{{elementName}}>
-{%- else %}
-    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_button {{styleModifier}} {{widthModifier}} {{sizeModifier}} {{iconModifier}}" {%- if params.href %}href="{{params.href}}"{%- endif %}>
-        {%- if isIconOnly %}
-        <span class="visually-hidden">{{params.content}}</span>
-        {%- else %}
-        {{params.content}}
-        {%- endif %}
-        {%- if params.icon %}
-        <svg class="ds_icon" aria-hidden="true" role="img"><use href="images/icons.stack.svg#{{params.icon}}"></use></svg>
-        {%- endif %}
-    </{{elementName}}>
-{%- endif %}
-</div>
-
-
-<div class="button-test" data-theme="sg-light" data-surface="on-theme">
-{%- if params.href %}
-    {%- set elementName = 'a' %}
-{%- else %}
-    {%- set elementName = 'button' %}
-{%- endif %}
-{%- if params.isSecondary %}
-    {%- set styleModifier = 'ds_button--secondary' %}
-{%- endif %}
-{%- if params.width %}
-    {%- set widthModifier = 'ds_button--' + width %}
-{%- endif %}
-{%- if params.isSmall %}
-    {%- set sizeModifier = 'ds_button--small' %}
-{%- endif %}
-{%- if params.icon and not params.isIconOnly %}
-    {%- set iconModifier = 'ds_button--has-icon' %}
-    {% if params.isIconLeft %}
-        {% set iconModifier = 'ds_button--has-icon  ds_button--has-icon--left' %}
-    {% endif %}
-{%- endif %}
-{%- if hasLinkStyle %}
-    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_link">{{params.content}}</{{elementName}}>
-{%- else %}
-    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_button {{styleModifier}} {{widthModifier}} {{sizeModifier}} {{iconModifier}}" {%- if params.href %}href="{{params.href}}"{%- endif %}>
-        {%- if isIconOnly %}
-        <span class="visually-hidden">{{params.content}}</span>
-        {%- else %}
-        {{params.content}}
-        {%- endif %}
-        {%- if params.icon %}
-        <svg class="ds_icon" aria-hidden="true" role="img"><use href="images/icons.stack.svg#{{params.icon}}"></use></svg>
-        {%- endif %}
-    </{{elementName}}>
-{%- endif %}
-</div>
-
-
-
-<div class="button-test" data-theme="sg-dark" data-surface="on-theme">
+<div class="button-test  ds_theme" data-surface="on-theme">
 {%- if params.href %}
     {%- set elementName = 'a' %}
 {%- else %}

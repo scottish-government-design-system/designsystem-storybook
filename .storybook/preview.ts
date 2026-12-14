@@ -7,18 +7,18 @@ import '@scottish-government-design-system/page-blocks/dist/css/page-blocks.css'
 
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 
+// Adds toggle for dark/light mode in Storybook toolbar
 export const decorators = [
   withThemeByDataAttribute({
     themes: {
-      light: 'sg-light',
-      dark: 'sg-dark',
+      light: 'light',
+      dark: 'dark',
     },
     defaultTheme: 'light',
-    attributeName: 'data-theme', // Optional: defaults to 'data-theme'
-    parentSelector: 'html',      // Optional: defaults to 'html'
+    attributeName: 'data-mode', 
+    parentSelector: 'html',  
   }),
 ];
-
 
 const viewportSizes = {
   smalldown: {
