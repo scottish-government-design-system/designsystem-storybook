@@ -1,107 +1,116 @@
 <style>
 :root {
-  color-scheme: light dark;
+    color-scheme: light dark;
+    
+    --sgds-colour-neutral-0: hsl(0 0% 100%);
+    --sgds-colour-neutral-100: hsl(0 0% 97%);
+    --sgds-colour-neutral-200: hsl(0 0% 92%);
+    --sgds-colour-neutral-300: hsl(0 0% 83%);
+    --sgds-colour-neutral-400: hsl(0 0% 70%);
+    --sgds-colour-neutral-500: hsl(0 0% 59%);
+    --sgds-colour-neutral-600: hsl(0 0% 48%);
+    --sgds-colour-neutral-700: hsl(0 0% 37%);
+    --sgds-colour-neutral-800: hsl(0 0% 29%);
+    --sgds-colour-neutral-900: hsl(0 0% 21%);
+    --sgds-colour-neutral-1000: hsl(0 0% 15%);
+    --sgds-colour-neutral-1100: hsl(0 0% 10%);
+    --sgds-colour-neutral-1200: hsl(0 0% 0%);
 
-  /* 1. Primitive Palette Tokens */
-  --sgds-colour-white: hsl(0 0% 100%);
-  --sgds-colour-black: hsl(0 0% 13%);
-  --sgds-colour-yellow-400: hsl(48 100% 50%);
+    /* Blue Scale */
+    --sgds-colour-blue-100: hsl(208 70% 96%);
+    --sgds-colour-blue-200: hsl(208 85% 92%);
+    --sgds-colour-blue-300: hsl(208 85% 84%);
+    --sgds-colour-blue-400: hsl(208 83% 73%);
+    --sgds-colour-blue-500: hsl(208 77% 61%);
+    --sgds-colour-blue-600: hsl(208 78% 48%);
+    --sgds-colour-blue-700: hsl(208 100% 37%);
+    --sgds-colour-blue-800: hsl(208 100% 31%);
+    --sgds-colour-blue-900: hsl(208 100% 25%);
+    --sgds-colour-blue-1000: hsl(208 98% 18%);
+    --sgds-colour-blue-1100: hsl(208 89% 13%);
 
-  /* Blue Scale */
-  --sgds-colour-blue-100: hsl(208 70% 96%);
-  --sgds-colour-blue-200: hsl(208 85% 92%);
-  --sgds-colour-blue-400: hsl(208 83% 73%);
-  --sgds-colour-blue-500: hsl(208 77% 61%);
-  --sgds-colour-blue-700: hsl(208 100% 37%);
-  --sgds-colour-blue-800: hsl(208 100% 31%);
-  --sgds-colour-blue-900: hsl(208 100% 25%);
-  --sgds-colour-blue-1000: hsl(208 98% 18%);
+    /* Green Scale */
+    --sgds-colour-dark-green-100: hsl(137 55% 95%);
+    --sgds-colour-dark-green-200: hsl(137 53% 89%);
+    --sgds-colour-dark-green-300: hsl(137 50% 80%);
+    --sgds-colour-dark-green-400: hsl(137 46% 65%);
+    --sgds-colour-dark-green-500: hsl(137 47% 49%);
+    --sgds-colour-dark-green-600: hsl(137 60% 36%);
+    --sgds-colour-dark-green-700: hsl(137 62% 27%);
+    --sgds-colour-dark-green-800: hsl(137 57% 22%);
+    --sgds-colour-dark-green-900: hsl(137 52% 18%);
+    --sgds-colour-dark-green-1000: hsl(137 48% 15%);
+    --sgds-colour-dark-green-1100: hsl(137 56% 12%);
 
-  /* Green Scale */
-  --sgds-colour-green-100: hsl(152 55% 95%);
-  --sgds-colour-green-200: hsl(152 60% 88%);
-  --sgds-colour-green-400: hsl(152 62% 65%);
-  --sgds-colour-green-500: hsl(152 65% 52%);
-  --sgds-colour-green-700: hsl(152 100% 28%);
-  --sgds-colour-green-800: hsl(152 100% 23%);
-  --sgds-colour-green-900: hsl(152 100% 18%);
-  --sgds-colour-green-1000: hsl(152 95% 13%);
+    /* Theme */
+    --sgds-colour-theme-100: var(--sgds-colour-blue-100);
+    --sgds-colour-theme-200: var(--sgds-colour-blue-200);
+    --sgds-colour-theme-300: var(--sgds-colour-blue-300);
+    --sgds-colour-theme-400: var(--sgds-colour-blue-400);
+    --sgds-colour-theme-500: var(--sgds-colour-blue-500);
+    --sgds-colour-theme-600: var(--sgds-colour-blue-600);
+    --sgds-colour-theme-700: var(--sgds-colour-blue-700);
+    --sgds-colour-theme-800: var(--sgds-colour-blue-800);
+    --sgds-colour-theme-900: var(--sgds-colour-blue-900);
+    --sgds-colour-theme-1000: var(--sgds-colour-blue-1000);
+    --sgds-colour-theme-1100: var(--sgds-colour-blue-1100);
 
-  /* 2. Theme Scale Tokens (Default: Blue) */
-  --sgds-colour-theme-100: var(--sgds-colour-blue-100);
-  --sgds-colour-theme-200: var(--sgds-colour-blue-200);
-  --sgds-colour-theme-400: var(--sgds-colour-blue-400);
-  --sgds-colour-theme-500: var(--sgds-colour-blue-500);
-  --sgds-colour-theme-700: var(--sgds-colour-blue-700);
-  --sgds-colour-theme-800: var(--sgds-colour-blue-800);
-  --sgds-colour-theme-900: var(--sgds-colour-blue-900);
-  --sgds-colour-theme-1000: var(--sgds-colour-blue-1000);
+    --sgds-colour-theme: light-dark(var(--sgds-colour-theme-700), var(--sgds-colour-theme-500));
+    --sgds-colour-theme-hover: light-dark(var(--sgds-colour-theme-900), var(--sgds-colour-theme-400));
 
-  /* Master Theme Token */
-  --sgds-colour-theme: light-dark(var(--sgds-colour-theme-700), var(--sgds-colour-theme-500));
-  --sgds-colour-background-theme: var(--sgds-colour-theme);
+    --sgds-colour-on-theme: light-dark(var(--sgds-colour-neutral-0), var(--sgds-colour-neutral-1100));
+    --sgds-colour-on-theme-hover: light-dark(var(--sgds-colour-theme-100), var(--sgds-colour-theme-1100));
 
-  /* 3. Semantic Action Tokens (Defined ONCE) */
-  --sgds-colour-background-action: var(--sgds-colour-theme);
-  --sgds-colour-background-action-hover: light-dark(var(--sgds-colour-theme-800), var(--sgds-colour-theme-400));
-  --sgds-colour-background-action-active: light-dark(var(--sgds-colour-theme-900), var(--sgds-colour-theme-200));
-  --sgds-colour-text-action: light-dark(var(--sgds-colour-white), var(--sgds-colour-theme-1000));
+    --sgds-colour-background-theme: var(--sgds-colour-theme);
+    --sgds-colour-background-theme-hover: var(--sgds-colour-theme-hover);
+    --sgds-colour-background-on-theme: var(--sgds-colour-on-theme);
+    --sgds-colour-background-on-theme-hover: var(--sgds-colour-on-theme-hover);
 
-  /* Focus Tokens */
-  --sgds-colour-focus-background: var(--sgds-colour-yellow-400);
-  --sgds-colour-focus-text: var(--sgds-colour-black);
-  --sgds-colour-focus-outline: var(--sgds-colour-black);
+    --sgds-colour-background-action: var(--sgds-colour-background-theme);
+    --sgds-colour-background-action-hover: var(--sgds-colour-background-theme-hover);
+
+    --sgds-colour-text-theme: var(--sgds-colour-theme);
+    --sgds-colour-text-theme-hover: var(--sgds-colour-theme-hover);
+    --sgds-colour-text-on-theme: var(--sgds-colour-on-theme);
+    --sgds-colour-text-on-theme-hover: var(--sgds-colour-on-theme-hover);
+
+    --sgds-colour-text-action: var(--sgds-colour-text-theme);
+    --sgds-colour-text-action-hover: var(--sgds-colour-text-theme-hover);
+    --sgds-colour-text-on-action: var(--sgds-colour-text-on-theme);
+    --sgds-colour-text-on-action-hover: var(--sgds-colour-text-on-theme-hover);
+
+    --sgds-colour-background-surface: light-dark(var(--sgds-colour-neutral-0), var(--sgds-colour-neutral-1100));
+
 }
 
-/* Manual Light / Dark Mode Toggles */
 [data-mode="light"] { color-scheme: light; }
 [data-mode="dark"] { color-scheme: dark; }
 
-/* 4. Swap Theme Scale (Only maps primitive tokens to theme scale) */
 [data-brand="green"] {
-  --sgds-colour-theme-100: var(--sgds-colour-green-100);
-  --sgds-colour-theme-200: var(--sgds-colour-green-200);
-  --sgds-colour-theme-400: var(--sgds-colour-green-400);
-  --sgds-colour-theme-500: var(--sgds-colour-green-500);
-  --sgds-colour-theme-700: var(--sgds-colour-green-700);
-  --sgds-colour-theme-800: var(--sgds-colour-green-800);
-  --sgds-colour-theme-900: var(--sgds-colour-green-900);
-  --sgds-colour-theme-1000: var(--sgds-colour-green-1000);
+    --sgds-colour-theme-100: var(--sgds-colour-dark-green-100);
+    --sgds-colour-theme-200: var(--sgds-colour-dark-green-200);
+    --sgds-colour-theme-300: var(--sgds-colour-dark-green-300);
+    --sgds-colour-theme-400: var(--sgds-colour-dark-green-400);
+    --sgds-colour-theme-500: var(--sgds-colour-dark-green-500);
+    --sgds-colour-theme-600: var(--sgds-colour-dark-green-600);
+    --sgds-colour-theme-700: var(--sgds-colour-dark-green-700);
+    --sgds-colour-theme-800: var(--sgds-colour-dark-green-800);
+    --sgds-colour-theme-900: var(--sgds-colour-dark-green-900);
+    --sgds-colour-theme-1000: var(--sgds-colour-dark-green-1000);
+    --sgds-colour-theme-1100: var(--sgds-colour-dark-green-1100);
 }
 
-/* 5. Contextual Surface Override (Uses theme scale tokens) */
-[data-surface="on-theme"] {
-  background-color: var(--sgds-colour-background-theme);
-  color: light-dark(var(--sgds-colour-white), var(--sgds-colour-theme-1000));
 
-  --sgds-colour-background-action: light-dark(var(--sgds-colour-white), var(--sgds-colour-theme-1000));
-  --sgds-colour-background-action-hover: light-dark(var(--sgds-colour-theme-100), var(--sgds-colour-theme-900));
-  --sgds-colour-background-action-active: light-dark(var(--sgds-colour-theme-200), var(--sgds-colour-theme-800));
-  --sgds-colour-text-action: light-dark(var(--sgds-colour-theme-700), var(--sgds-colour-theme-100));
-}
-
-/* 6. Component Styles */
-.ds_button {
+.ds_button:not(:hover):not(:focus) {
   background-color: var(--sgds-colour-background-action);
-  color: var(--sgds-colour-text-action);
-  border: 2px solid transparent;
-  cursor: pointer;
+  color: var(--sgds-colour-text-on-action);
 }
 
-.ds_button:hover {
+.ds_button:hover:not(:focus)  {
   background-color: var(--sgds-colour-background-action-hover);
+  color: var(--sgds-colour-text-on-action-hover);
 }
 
-.ds_button:active {
-  background-color: var(--sgds-colour-background-action-active);
-}
-
-.ds_button:focus-visible {
-  background-color: var(--sgds-colour-focus-background);
-  color: var(--sgds-colour-focus-text);
-  outline: 3px solid transparent;
-  box-shadow: 0 3px 0 0 var(--sgds-colour-focus-outline);
-}
 
 .button-test {
     background-color: var(--sgds-colour-background-surface);
@@ -109,13 +118,20 @@
 }
 
 .ds_theme {
+    background-color: var(--sgds-colour-background-theme);
+
+    --sgds-colour-background-action: var(--sgds-colour-background-on-theme);
+    --sgds-colour-text-on-action: var(--sgds-colour-text-theme);
+    --sgds-colour-background-action-hover: var(--sgds-colour-background-on-theme-hover);
+    --sgds-colour-text-on-action-hover: var(--sgds-colour-text-theme-hover);
 
 }
 
 </style>
 
-<div class="button-test">
 {%- macro button(params) -%}
+<div class="button-test
+{%- if params.onTheme %} ds_theme{% endif %}">
 {%- if params.href %}
     {%- set elementName = 'a' %}
 {%- else %}
@@ -152,54 +168,10 @@
 {%- endif %}
 </div>
 
-<div class="button-test  ds_theme" data-surface="on-theme">
-{%- if params.href %}
-    {%- set elementName = 'a' %}
-{%- else %}
-    {%- set elementName = 'button' %}
-{%- endif %}
-{%- if params.isSecondary %}
-    {%- set styleModifier = 'ds_button--secondary' %}
-{%- endif %}
-{%- if params.width %}
-    {%- set widthModifier = 'ds_button--' + width %}
-{%- endif %}
-{%- if params.isSmall %}
-    {%- set sizeModifier = 'ds_button--small' %}
-{%- endif %}
-{%- if params.icon and not params.isIconOnly %}
-    {%- set iconModifier = 'ds_button--has-icon' %}
-    {% if params.isIconLeft %}
-        {% set iconModifier = 'ds_button--has-icon  ds_button--has-icon--left' %}
-    {% endif %}
-{%- endif %}
-{%- if hasLinkStyle %}
-    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_link">{{params.content}}</{{elementName}}>
-{%- else %}
-    <{{elementName}} {% if params.isDisabled %}disabled{%endif%} class="ds_button {{styleModifier}} {{widthModifier}} {{sizeModifier}} {{iconModifier}}" {%- if params.href %}href="{{params.href}}"{%- endif %}>
-        {%- if isIconOnly %}
-        <span class="visually-hidden">{{params.content}}</span>
-        {%- else %}
-        {{params.content}}
-        {%- endif %}
-        {%- if params.icon %}
-        <svg class="ds_icon" aria-hidden="true" role="img"><use href="images/icons.stack.svg#{{params.icon}}"></use></svg>
-        {%- endif %}
-    </{{elementName}}>
-{%- endif %}
-</div>
 
 {%- endmacro -%}
 
 {{button({
     content: content,
-    hasLinkStyle: hasLinkStyle,
-    href: href,
-    icon: icon,
-    isDisabled: isDisabled,
-    isIconLeft: isIconLeft,
-    isIconOnly: isIconOnly,
-    isSecondary: isSecondary,
-    isSmall: isSmall,
-    width: width
+    onTheme: onTheme
 })}}
