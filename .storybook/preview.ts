@@ -57,14 +57,18 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
-    brand: {
-      description: 'Brand colour theme',
+    theme: {
+      description: 'Colour theme',
       toolbar: {
-        title: 'Brand',
+        title: 'Theme',
         icon: 'paintbrush',
         items: [
           { value: 'default', title: 'Default (Blue)' },
-          { value: 'green', title: 'Green' },
+          { value: 'grey-blue', title: 'Grey blue' },
+          { value: 'darker-green', title: 'Darker green' },
+          { value: 'dark-teal', title: 'Dark teal' },
+          { value: 'dark-blue', title: 'Dark blue' },
+          { value: 'purple', title: 'Purple' },
         ],
         dynamicTitle: true,
       },
@@ -73,21 +77,21 @@ const preview: Preview = {
 
   initialGlobals: {
     mode: 'light',
-    brand: 'default',
+    theme: 'default',
   },
 
   decorators: [
     (Story, context) => {
       const htmlEl = document.documentElement;
       const mode = context.globals.mode || 'light';
-      const brand = context.globals.brand || 'default';
+      const theme = context.globals.theme || 'default';
 
       htmlEl.setAttribute('data-mode', mode);
 
-      if (brand === 'default') {
-        htmlEl.removeAttribute('data-brand');
+      if (theme === 'default') {
+        htmlEl.removeAttribute('data-theme');
       } else {
-        htmlEl.setAttribute('data-brand', brand);
+        htmlEl.setAttribute('data-theme', theme);
       }
 
       return Story();

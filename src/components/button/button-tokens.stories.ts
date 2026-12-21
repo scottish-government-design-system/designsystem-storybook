@@ -9,6 +9,7 @@ type ButtonWidth = 'fluid' | 'fixed' | 'max';
 export type ButtonArgs = {
     content: string
     onTheme?: boolean
+    onThemeSubtle?: boolean
 };
 
 const meta: Meta<ButtonArgs> = {
@@ -33,5 +34,12 @@ export const OnTheme: Story = {
     name: 'Button on theme background',
     args: {
         onTheme: true
+    }
+};
+
+export const OnThemeSubtle: Story = {
+    name: 'Button on subtle theme (tint) background',
+    args: {
+        onThemeSubtle: true
     }
 };
